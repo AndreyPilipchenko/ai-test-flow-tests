@@ -29,11 +29,19 @@ export class ApisCapturedMail {
     return email.text.split(/\r?\n\s*\r?\n/).map((block) => block.trim());
   }
 
-  /** The address on the "From:" line of the block directly above the message; undefined when there is none. */
-  private senderAddressOf(email: CapturedEmail, messageText: string): string | undefined {
+  /** The block directly above the message: the sender's name, then a "From:" line. */
+  private senderBlockOf(email: CapturedEmail, messageText: string): string {
     const blocks = this.transcriptBlocks(email);
-    const sender = /^From: (.*)$/m.exec(blocks[blocks.indexOf(messageText) - 1] ?? '')?.[1];
-    return sender?.replace(/^.*<(.*)>$/, '$1');
+    return blocks[blocks.indexOf(messageText) - 1] ?? '';
+  }
+
+  /** The "From:" line of the message; undefined when there is none. */
+  private senderOf(email: CapturedEmail, messageText: string): string | undefined {
+    return /^From: (.*)$/m.exec(this.senderBlockOf(email, messageText))?.[1]?.trim();
+  }
+
+  private senderAddressOf(email: CapturedEmail, messageText: string): string | undefined {
+    return this.senderOf(email, messageText)?.replace(/^.*<(.*)>$/, '$1');
   }
 
   /** Lower-cases the content and decodes the URL and HTML forms of "@", so that an encoded address is found too. */
@@ -91,6 +99,26 @@ export class ApisCapturedMail {
   async verifyReplySender(email: CapturedEmail, reply: string, expectedAddress: string): Promise<void> {
     await allure.step(`Verify the agent reply "${reply}" shows ${expectedAddress} as its sender`, async () => {
       expectToBe('the sender address of the agent reply', this.senderAddressOf(email, reply), expectedAddress);
+    });
+  }
+
+  async verifyReplySenderName(email: CapturedEmail, reply: string, expectedName: string, expectedAddress: string): Promise<void> {
+    await allure.step(`Verify the agent reply "${reply}" shows "${expectedName}" as its sender`, async () => {
+      // The plain-text version marks bold text with asterisks.
+      const nameAboveReply = this.senderBlockOf(email, reply).split(/\r?\n/)[0]?.trim().replace(/^\*(.*)\*$/, '$1');
+      expectToBe('the name above the agent reply', nameAboveReply, expectedName);
+      expectToBe('the sender of the agent reply', this.senderOf(email, reply), `${expectedName} <${expectedAddress}>`);
+    });
+  }
+
+  async verifyNameNotDisclosed(email: CapturedEmail, privateName: string): Promise<void> {
+    await allure.step(`Verify the email does not contain the name "${privateName}"`, async () => {
+      const name = privateName.toLowerCase();
+      expectNotToContain('the email headers', this.searchableContent(email.headers), name);
+      expectNotToContain('the email HTML', this.searchableContent(email.html), name);
+      expectNotToContain('the email text', this.searchableContent(email.text), name);
+      expectNotToContain('the decoded email', this.searchableContent(email.decoded), name);
+      expectNotToContain('the email source', this.searchableContent(email.source), name);
     });
   }
 
