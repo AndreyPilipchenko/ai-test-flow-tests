@@ -8,8 +8,8 @@ Playwright tests for [Chatwoot](https://github.com/chatwoot/chatwoot) Community 
 
 | Repository | Decides | Holds |
 |---|---|---|
-| **ai-test-flow-tests** (this one) | How to test | Tests, page classes, test data, the harness |
-| **[ai-test-flow](https://github.com/AndreyPilipchenko/ai-test-flow)** | What counts as a result | Specs, test cases, findings, Chatwoot setup, the rules that judge a run |
+| **ai-test-flow-tests** (this one) | What to test, and how | Specs, test cases, tests, page classes, test data, the harness |
+| **[ai-test-flow](https://github.com/AndreyPilipchenko/ai-test-flow)** | What counts as a result | Findings, Chatwoot setup, the rules that judge a run |
 
 They are separate so that a change to a test cannot loosen the rules that judge it.
 
@@ -42,10 +42,11 @@ These runs are for writing tests. They store no report, trace, picture or video,
 
 | Path | Purpose |
 |---|---|
+| `specs/` | Approved requirements and test cases |
 | `tests/` | Tests and the health check |
 | `resources/` | API collections and database queries for the harness; empty for now |
 | `.harness/` | Harness settings and its release archive |
-| `.github/workflows/` | Checks for pull requests, and the update of the link in ai-test-flow after a merge |
+| `.github/workflows/` | Checks for pull requests |
 | `playwright.config.ts` | Settings for writing tests |
 | `CLAUDE.md`, `AGENTS.md` | Rules for AI agents |
 
