@@ -1,19 +1,28 @@
-# Checks for pull requests. The rules, scripts and Chatwoot setup come from main of ai-test-flow,
-# so a pull request here cannot change how it is judged. Uses no secrets.
+# Checks for pull requests. Started by hand on main, it produces the test evidence that findings and
+# bug retests refer to. The rules, scripts and Chatwoot setup come from main of ai-test-flow,
+# so a pull request here cannot change them. Uses no secrets.
 name: Checks
 
 on:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Chatwoot version to test
+        type: choice
+        options: [v4.20.3, v4.20.0]
+        default: v4.20.3
 
 permissions:
   contents: read
 
 concurrency:
-  group: checks-${{ github.event.pull_request.number }}
+  group: checks-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   checks:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     defaults:
@@ -25,7 +34,6 @@ jobs:
           repository: ${{ github.repository_owner }}/ai-test-flow
           ref: main
           persist-credentials: false
-      # This pull request takes the place of the linked tests.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: ai-test-flow-tests
@@ -40,15 +48,19 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: node ../scripts/risk-tier.ts ../policy/risk-tiers-tests.json "$BASE" "$HEAD" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Case and test changes are separate
+        if: '!cancelled()'
+        working-directory: ai-test-flow-tests
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 ../scripts/check_case_changes.py "$BASE" "$HEAD" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: No lost or unknown cases
         if: '!cancelled()'
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
-        # Compares with main of this repository, which may be newer than the linked commit.
         # The empty argument is the outcomes file: this job runs no Chatwoot tests.
         run: |
-          mkdir base
-          cp -r specs base/
           git -C ai-test-flow-tests worktree add --detach ../base/ai-test-flow-tests "$BASE"
           node scripts/traceability.ts '' --base base
       - name: Install
@@ -75,4 +87,4 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/test-chatwoot
         with:
-          version: v4.20.3
+          version: ${{ inputs.version || 'v4.20.3' }}
