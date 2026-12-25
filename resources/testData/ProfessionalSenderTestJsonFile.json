@@ -1,0 +1,26 @@
+{
+  "tc002": {
+    "accountId": 2,
+    "agent": {
+      "name": "Agent B",
+      "signInAddress": "agent.b.private@staff.example.test"
+    },
+    "customerAddress": "customer.b@customers.example.test",
+    "customerQuestion": "Synthetic question from customer B",
+    "businessName": "Support B",
+    "supportAddress": "support@account-b.example.test",
+    "reply": "TC-002 reply ",
+    "acceptedReply": {
+      "status": 200,
+      "state": "sent"
+    },
+    "transcriptRecipient": {
+      "name": "tc002.transcript.",
+      "domain": "@recipients.example.test"
+    },
+    "transcriptEmails": {
+      "count": 1,
+      "settleSeconds": 5
+    }
+  }
+}
