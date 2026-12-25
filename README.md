@@ -2,7 +2,7 @@
 
 Playwright tests for [Chatwoot](https://github.com/chatwoot/chatwoot) Community Edition, the test part of [ai-test-flow](https://github.com/AndreyPilipchenko/ai-test-flow).
 
-> **Status: early work.** The project setup and a health check exist. The first test, for the privacy of emailed conversation transcripts, comes next.
+> **Status: early work.** The first test exists: TC-001, for the privacy of emailed conversation transcripts.
 
 ## Two repositories
 
@@ -44,7 +44,8 @@ These runs are for writing tests. They store no report, trace, picture or video,
 |---|---|
 | `specs/` | Approved requirements and test cases |
 | `tests/` | Tests and the health check |
-| `resources/` | API collections and database queries for the harness; empty for now |
+| `src/` | Page classes, the reader for captured email, addresses and shared checks |
+| `resources/` | Test data. The folders for API collections and database queries are empty for now |
 | `harness/` | Our copy of the harness: skills and tools for writing tests |
 | `.harness/` | Harness settings |
 | `.github/workflows/` | Checks for pull requests |
