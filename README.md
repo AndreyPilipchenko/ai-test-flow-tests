@@ -1,16 +1,63 @@
 # ai-test-flow-tests
 
-Playwright tests for [Chatwoot](https://github.com/chatwoot/chatwoot) Community Edition. Part of [ai-test-flow](https://github.com/AndreyPilipchenko/ai-test-flow), which holds the specs, the test cases and the rules that judge a test run.
+Playwright tests for [Chatwoot](https://github.com/chatwoot/chatwoot) Community Edition, the test part of [ai-test-flow](https://github.com/AndreyPilipchenko/ai-test-flow).
 
-The tests are written with [iTestFlow-Harness](https://github.com/iTestFlow/iTestFlow-Harness) 5.1.0 (MIT). Its release archive is kept in `.harness/vendor/`.
+> **Status: early work.** The project setup and a health check exist. The first test, for the privacy of emailed conversation transcripts, comes next.
 
-## Use
+## Two repositories
 
-Start Chatwoot as described in ai-test-flow, copy `.env.example` to `.env` and fill in the password of the synthetic user. Then:
+| Repository | Decides | Holds |
+|---|---|---|
+| **ai-test-flow-tests** (this one) | How to test | Tests, page classes, test data, the harness |
+| **[ai-test-flow](https://github.com/AndreyPilipchenko/ai-test-flow)** | What counts as a result | Specs, test cases, findings, Chatwoot setup, the rules that judge a run |
 
-```text
+They are separate so that a change to a test cannot loosen the rules that judge it.
+
+## Set up
+
+Requires Node.js 24, Docker and a clone of ai-test-flow.
+
+1. In ai-test-flow, [start Chatwoot](https://github.com/AndreyPilipchenko/ai-test-flow/tree/main/aut/chatwoot) v4.20.3.
+2. Here, copy `.env.example` to `.env`. Set `APP_LOGIN_PASSWORD` to the value of `SEED_USER_PASSWORD` in the `.env` of ai-test-flow.
+3. Install:
+
+```sh
 npm ci --ignore-scripts
-node --env-file=.env node_modules/@playwright/test/cli.js test
+npx playwright install chromium
+npx --no pom-harness setup       # only for writing tests with the harness
 ```
 
-This is for writing tests. Results that count, and the report, come from ai-test-flow.
+## Run
+
+```sh
+node --env-file=.env node_modules/@playwright/test/cli.js test
+npm run typecheck
+```
+
+The health check runs first. If it fails, the other tests do not run.
+
+These runs are for writing tests. They store no report, trace, picture or video, because those could hold passwords.
+
+## Structure
+
+| Path | Purpose |
+|---|---|
+| `tests/` | Tests and the health check |
+| `resources/` | API collections and database queries for the harness; empty for now |
+| `.harness/` | Harness settings and its release archive |
+| `playwright.config.ts` | Settings for writing tests |
+| `CLAUDE.md`, `AGENTS.md` | Rules for AI agents |
+
+## Rules for changes
+
+- Each test covers one approved test case and carries its number as a tag, for example `@TC-001`.
+- Playwright decides pass or fail, never AI.
+- Repairing a test never changes its assertions or expected values, and adds no skips, retries or longer timeouts.
+- Use synthetic data and local Docker only.
+- Every change arrives as a pull request, and the owner reviews and merges it.
+
+## Credits and licence
+
+Tests are written with [iTestFlow-Harness](https://github.com/iTestFlow/iTestFlow-Harness) 5.1.0 (MIT), whose release archive is kept in `.harness/vendor/`. Chatwoot is a separate project; this repository is not affiliated with it.
+
+[MIT](LICENSE)

@@ -1,29 +1,43 @@
-node_modules/
+# The harness checks for its lines word for word and adds missing ones again.
+# Group them, but do not shorten or merge them.
+
+# Secrets
 .env
 .env.*
 !.env.example
-test-results/
-reports/
+*.pfx
+*.key
+playwright/.auth/
 
+# Dependencies
+node_modules/
+
+# Raw run output: may hold passwords or session headers
+test-results/
+playwright-report/
+blob-report/
+allure-results/
+allure-report/
+reports/
+ctrf/
+playwright/.cache/
+.playwright-cli/
+/executions/
+/execution-tests/
+/test/
+*.log
+
+# Local harness state
 /.harness/runs/
 /.harness/state/
 /.harness/context/
 /.harness/knowledge-candidates/
 /.harness/installation.json
+
+# Local agent settings
 .claude/settings.local.json
-*.pfx
-*.key
-playwright-report/
-blob-report/
-playwright/.cache/
-playwright/.auth/
-allure-report/
-allure-results/
-ctrf/
-.playwright-cli/
-/executions/
-/execution-tests/
-/test/
+
+# Harness skills: links that "npx --no pom-harness setup" creates on each computer
 /.agents/skills/action-methods
 /.agents/skills/automate-test
 /.agents/skills/bug-report
@@ -76,3 +90,7 @@ ctrf/
 /.claude/skills/validation-methods
 /.agents/skills/ROOTS.md
 /.claude/skills/ROOTS.md
+
+# OS files
+.DS_Store
+Thumbs.db
