@@ -45,6 +45,7 @@ These runs are for writing tests. They store no report, trace, picture or video,
 | `tests/` | Tests and the health check |
 | `resources/` | API collections and database queries for the harness; empty for now |
 | `.harness/` | Harness settings and its release archive |
+| `.github/workflows/` | Checks for pull requests, and the update of the link in ai-test-flow after a merge |
 | `playwright.config.ts` | Settings for writing tests |
 | `CLAUDE.md`, `AGENTS.md` | Rules for AI agents |
 
