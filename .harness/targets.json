@@ -1,0 +1,11 @@
+{
+  "browser": {
+    "app": {
+      "origins": ["http://rails:3000"],
+      "startUrl": "http://rails:3000/app/login",
+      "users": { "agentA": { "usernameRef": "env:APP_LOGIN_USERNAME", "passwordRef": "env:APP_LOGIN_PASSWORD" } }
+    }
+  },
+  "api": { "chatwoot": { "baseUrl": "http://rails:3000" }, "mailpit": { "baseUrl": "http://mailpit:8025" } },
+  "databases": {}
+}

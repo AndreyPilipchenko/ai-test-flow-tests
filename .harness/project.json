@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "defaultEnvironment": "qa",
+  "environments": {
+    "qa": { "environmentMode": "test", "apiTargets": ["chatwoot", "mailpit"], "databaseTargets": [], "browserTargets": ["app"] }
+  }
+}
