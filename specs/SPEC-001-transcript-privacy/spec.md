@@ -16,7 +16,7 @@ AC-3 makes sure that an empty or broken transcript cannot pass AC-1.
 
 ## Limits
 
-- Email inboxes with the default "friendly" sender name only. The "professional" setting is not covered.
+- Email inboxes with the default "friendly" sender name only. SPEC-002 covers the "professional" setting.
 - Chatwoot Community Edition, tested on v4.20.0 and v4.20.3.
 - Synthetic data only.
 
