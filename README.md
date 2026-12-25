@@ -45,7 +45,8 @@ These runs are for writing tests. They store no report, trace, picture or video,
 | `specs/` | Approved requirements and test cases |
 | `tests/` | Tests and the health check |
 | `resources/` | API collections and database queries for the harness; empty for now |
-| `.harness/` | Harness settings and its release archive |
+| `harness/` | Our copy of the harness: skills and tools for writing tests |
+| `.harness/` | Harness settings |
 | `.github/workflows/` | Checks for pull requests |
 | `playwright.config.ts` | Settings for writing tests |
 | `CLAUDE.md`, `AGENTS.md` | Rules for AI agents |
@@ -60,6 +61,6 @@ These runs are for writing tests. They store no report, trace, picture or video,
 
 ## Credits and licence
 
-Tests are written with [iTestFlow-Harness](https://github.com/iTestFlow/iTestFlow-Harness) 5.1.0 (MIT), whose release archive is kept in `.harness/vendor/`. Chatwoot is a separate project; this repository is not affiliated with it.
+Tests are written with our own copy of [iTestFlow-Harness](https://github.com/iTestFlow/iTestFlow-Harness) 5.1.0 ([MIT](harness/LICENSE)), kept in `harness/`. [OUR-CHANGES.md](harness/OUR-CHANGES.md) lists what differs. Chatwoot is a separate project; this repository is not affiliated with it.
 
 [MIT](LICENSE)

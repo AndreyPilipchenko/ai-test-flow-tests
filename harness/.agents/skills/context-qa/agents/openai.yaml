@@ -1,0 +1,5 @@
+interface:
+  display_name: "Business Context Q&A"
+  short_description: "Explain selected business sources with readable citations"
+policy:
+  allow_implicit_invocation: false
