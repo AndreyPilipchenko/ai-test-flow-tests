@@ -1,0 +1,78 @@
+# Checks for pull requests. The rules, scripts and Chatwoot setup come from main of ai-test-flow,
+# so a pull request here cannot change how it is judged. Uses no secrets.
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/ai-test-flow
+          ref: main
+          persist-credentials: false
+      # This pull request takes the place of the linked tests.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ai-test-flow-tests
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - name: Risk tier
+        working-directory: ai-test-flow-tests
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node ../scripts/risk-tier.ts ../policy/risk-tiers-tests.json "$BASE" "$HEAD" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: No lost or unknown cases
+        if: '!cancelled()'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        # Compares with main of this repository, which may be newer than the linked commit.
+        # The empty argument is the outcomes file: this job runs no Chatwoot tests.
+        run: |
+          mkdir base
+          cp -r specs base/
+          git -C ai-test-flow-tests worktree add --detach ../base/ai-test-flow-tests "$BASE"
+          node scripts/traceability.ts '' --base base
+      - name: Install
+        if: '!cancelled()'
+        working-directory: ai-test-flow-tests
+        run: npm ci --ignore-scripts
+      - name: Types
+        if: '!cancelled()'
+        working-directory: ai-test-flow-tests
+        run: npm run typecheck
+
+  chatwoot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/ai-test-flow
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ai-test-flow-tests
+          persist-credentials: false
+      - uses: ./.github/actions/test-chatwoot
+        with:
+          version: v4.20.3
