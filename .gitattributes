@@ -3,3 +3,4 @@
 *.jpg binary
 *.zip binary
 *.tgz binary
+/.harness/vendor/*.tgz binary

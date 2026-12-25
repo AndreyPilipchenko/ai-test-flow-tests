@@ -1,0 +1,23 @@
+{
+  "tc12345": {
+    "username": "userTc12345",
+    "email": "qa.tc12345",
+    "password": "<password-placeholder>"
+  },
+  "tc12346": {
+    "username": "userTc12346",
+    "email": "qa.tc12346",
+    "password": "<password-placeholder>",
+    "wrongPassword": "<different-invalid-password>"
+  },
+  "userCreatedResponse": {
+    "status": 201,
+    "message": "User created successfully"
+  },
+  "confirmationMessages": {
+    "welcomeMsg": "Welcome back!"
+  },
+  "errorMessages": {
+    "wrongPasswordMsg": "Your email or password is incorrect!"
+  }
+}

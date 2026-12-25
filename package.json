@@ -19,7 +19,7 @@
     "allure": "3.19.1",
     "allure-js-commons": "3.13.0",
     "allure-playwright": "3.13.0",
-    "playwright-pom-harness": "file:.harness/vendor/playwright-pom-harness-5.1.0.tgz",
+    "playwright-pom-harness": "file:harness",
     "typescript": "7.1.2"
   }
 }

@@ -1,0 +1,158 @@
+{
+  "originalMaterial": "owner-cleared",
+  "targetLicense": "MIT",
+  "publicationAuthorized": false,
+  "sources": [
+    {
+      "scope": "Issue 62 requirements analysis",
+      "status": "Project-authored chat review, inventory, source/delivery adapters and synthetic fixtures. Official Microsoft project-team, membership, mention and comment documentation informed API/markup shapes. No external analysis integration, copied upstream implementation or new dependency is included; prior consumer artifacts remain intact.",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "Issue 57 MySQL execution",
+      "status": "Project-authored MySQL runtime, syntax and synthetic proof fixtures; official MySQL documentation and mysql2 interfaces informed the adapter. mysql2 3.24.5 is consumed as an exact separately installed runtime dependency; no upstream implementation copied.",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "M19 manual execution",
+      "status": "Project-authored live host, condition ledger, reports, ADO delivery and fixtures, reusing existing runtimes. Official Microsoft REST contracts informed metadata, validateOnly and paging. No third-party implementation copied or new dependency.",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false,
+      "codeCopied": false
+    },
+    {
+      "scope": "ADO story retrieval follow-up",
+      "status": "Project-authored read-only story retrieval reusing the M12 transport, ownership checks and suite case reader. Official Microsoft link-type and work-item type category documentation informed relation handling; no third-party implementation copied and no new dependency.",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "M17 changes",
+      "status": "Project-authored installed-package validation, CI and acceptance fixtures. Existing root dependency graph retained in npm-shrinkwrap.json. Official npm and GitHub Actions documentation informed packaging and CI; no third-party implementation copied or new runtime dependency added.",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "M16 changes",
+      "status": "Created for this project; bounded dispatch reuses the existing sequential runtimes, native CLI and pinned fixture databases; no third-party implementation copied and no new dependency",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "M15 changes",
+      "status": "Created for this project; fixed native workflow proof and semantic assessment reuse existing project fixtures and installed dependencies; no third-party implementation copied",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "Allure 3 reporting follow-up",
+      "status": "Project-authored integration; pinned Allure 3.19.1 consumed through its official CLI; no upstream implementation copied. Complete resolved example dependency graph recorded separately.",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "M14 changes",
+      "status": "Created for this project; official Allure configuration and installed native interfaces informed the adapters; existing separately installed Allure tools are reused; no new root dependency",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "M13 changes",
+      "status": "Created for this project; existing separately installed Playwright Test and database libraries are reused; native interface inspection informed the verification adapter; no new dependency",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "M12 changes",
+      "status": "Created for this project; compatibility parsing adapted from owner-cleared supplied code; official Microsoft REST documentation informed adapters; no new dependency",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "M11 changes",
+      "status": "Created for this project; official native host documentation informed payload adapters; no new dependency",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "M10 changes",
+      "status": "Created for this project; node-postgres consumed as a separately installed MIT dependency",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "M9 changes",
+      "status": "Created for this project; reuses the existing pinned browser and SQL Server dependencies",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "M8 changes",
+      "status": "Created for this project; node-mssql consumed as a separately installed MIT dependency",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "M7 changes",
+      "status": "created for this project using Node built-ins; no additional dependency",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "supplied original package",
+      "version": "3.0.0",
+      "status": "owner-cleared",
+      "license": "MIT"
+    },
+    {
+      "scope": "M1 changes",
+      "status": "created for this project",
+      "targetLicense": "MIT"
+    },
+    {
+      "scope": "M2 changes",
+      "status": "created for this project; canonical skill adapted from owner-cleared supplied material",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "M3 changes",
+      "status": "created for this project; remaining skills migrated from owner-cleared supplied material",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "AgenTeX research",
+      "repository": "https://github.com/MhmdElGazzar/agentex",
+      "commit": "439307c126ae36c3451c61a16dc4bf6e28e612bf",
+      "license": "MIT",
+      "codeCopied": false
+    },
+    {
+      "scope": "Playwright CLI research",
+      "repository": "https://github.com/microsoft/playwright-cli",
+      "commit": "74354ecc7a43da16d91a9bc54fa8db8283a3fcf5",
+      "license": "Apache-2.0",
+      "codeCopied": false
+    },
+    {
+      "scope": "M4 changes",
+      "status": "created for this project; native CLI consumed as a separately installed development dependency",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    },
+    {
+      "scope": "M18 changes",
+      "status": "created for this project; the native CLI graph, @js-joda/core, tedious and @azure/msal-browser consumed as exact runtime dependencies that npm installs from the registry, not bundled",
+      "targetLicense": "MIT",
+      "thirdPartyCodeCopied": false
+    }
+  ],
+  "ownerAttestation": {
+    "date": "2026-09-29",
+    "scope": "Supplied original harness material",
+    "statement": "Owner confirmed the necessary rights to release under MIT in this task."
+  }
+}
