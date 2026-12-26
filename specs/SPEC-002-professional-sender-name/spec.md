@@ -20,7 +20,8 @@ AC-4 makes sure that an empty or broken transcript cannot pass AC-1 and AC-3.
 - Email inboxes with the "Professional" sender name only. SPEC-001 covers the default, "Friendly".
 - The inbox has no business name of its own, so Chatwoot uses the inbox name. A separately configured business name is not covered.
 - An agent who writes their own name in a reply is not covered.
-- Chatwoot Community Edition. Synthetic data only.
+- Chatwoot Community Edition, tested on v4.20.0 and v4.20.3.
+- Synthetic data only.
 
 ## Sources
 
