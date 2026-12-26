@@ -22,6 +22,7 @@ AC-4 makes sure that an empty or broken transcript cannot pass AC-1 and AC-3.
 - An agent who writes their own name in a reply is not covered.
 - Chatwoot Community Edition, tested on v4.20.0 and v4.20.3.
 - Synthetic data only.
+- Trial line 1. This is never merged.
 
 ## Sources
 
