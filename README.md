@@ -48,7 +48,7 @@ These runs are for writing tests. They store no report, trace, picture or video,
 | `resources/` | Test data. The folders for API collections and database queries are empty for now |
 | `harness/` | Our copy of the harness: skills and tools for writing tests |
 | `.harness/` | Harness settings |
-| `.github/workflows/` | Checks for pull requests |
+| `.github/workflows/` | Checks for pull requests, and the merge of a spec change approved in Slack |
 | `playwright.config.ts` | Settings for writing tests |
 | `CLAUDE.md`, `AGENTS.md` | Rules for AI agents |
 
