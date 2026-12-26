@@ -1,0 +1,84 @@
+# Merges a pull request that only adds or changes specs or test cases, after the owner approves its exact change in Slack.
+# Rules and scripts come from main of ai-test-flow. The files of the pull request are only read, never run.
+# Spec: docs/features/004-slack-approvals/spec.md in ai-test-flow
+name: Approve spec
+run-name: "Approve spec: #${{ inputs.pull_request }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Number of the pull request
+        required: true
+
+permissions:
+  actions: read
+  checks: read
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: approve-spec-${{ inputs.pull_request }}
+  cancel-in-progress: false
+
+env:
+  PULL_REQUEST: ${{ inputs.pull_request }}
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/ai-test-flow
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ai-test-flow-tests
+          ref: main
+          # The change is compared with main, which needs the history.
+          fetch-depth: 0
+          persist-credentials: false
+      - working-directory: ai-test-flow-tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ../scripts/spec_approval.py preview "$PULL_REQUEST"
+      # The approval bot shows this file in Slack.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview
+          path: ai-test-flow-tests/preview.json
+          if-no-files-found: error
+
+  merge:
+    needs: preview
+    # Waits here for the approval bot. The merger's key does not exist before the approval.
+    environment: spec-approval
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/ai-test-flow
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ai-test-flow-tests
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - id: merger
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.SPEC_MERGER_CLIENT_ID }}
+          private-key: ${{ secrets.SPEC_MERGER_PRIVATE_KEY }}
+          permission-contents: write
+      # Checks the gate, the approval and the pull request again before it merges.
+      - working-directory: ai-test-flow-tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGE_TOKEN: ${{ steps.merger.outputs.token }}
+        run: python3 ../scripts/spec_approval.py merge "$PULL_REQUEST"
