@@ -1,0 +1,75 @@
+# Repeats a failed run of Checks once, with the same version and the same commit of the tests, after the owner pressed Rerun in Slack.
+# It changes nothing in the failed run, uses no secrets, and its result cannot close a bug.
+# Rules and scripts come from main of ai-test-flow. Spec: docs/features/004-slack-approvals/spec.md there
+name: Rerun
+run-name: "Rerun: ${{ github.event.workflow_run.id }}"
+
+on:
+  workflow_run:
+    workflows: [Checks]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  preview:
+    if: >-
+      github.event.workflow_run.event == 'workflow_dispatch' &&
+      github.event.workflow_run.actor.login == github.repository_owner &&
+      contains(fromJSON('["failure", "timed_out"]'), github.event.workflow_run.conclusion)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/ai-test-flow
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ai-test-flow-tests
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - working-directory: ai-test-flow-tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED_RUN: ${{ github.event.workflow_run.id }}
+        run: python3 ../scripts/rerun_approval.py preview "$FAILED_RUN"
+      # The approval bot offers Rerun with this file in Slack.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview
+          path: ai-test-flow-tests/preview.json
+          if-no-files-found: error
+
+  chatwoot:
+    needs: preview
+    # Waits here for the approval bot. Without a press, GitHub ends it after 30 days.
+    # The same gate as Approve spec. Never use its secrets here: this job runs the tests.
+    environment: spec-approval
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/ai-test-flow
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ai-test-flow-tests
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      # Checks the gate, the approval and the failed run again before anything starts.
+      - id: approved
+        working-directory: ai-test-flow-tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED_RUN: ${{ github.event.workflow_run.id }}
+        run: python3 ../scripts/rerun_approval.py check "$FAILED_RUN"
+      - uses: ./.github/actions/test-chatwoot
+        with:
+          version: ${{ steps.approved.outputs.version }}
