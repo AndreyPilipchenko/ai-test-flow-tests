@@ -2,6 +2,8 @@
 # bug retests refer to. The rules, scripts and Chatwoot setup come from main of ai-test-flow,
 # so a pull request here cannot change them. Uses no secrets.
 name: Checks
+# Rerun reads the version from this title, because GitHub does not give out the inputs of a run.
+run-name: ${{ github.event.pull_request.title || format('Checks {0}', inputs.version) }}
 
 on:
   pull_request:
