@@ -49,7 +49,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
-        run: node ../scripts/risk-tier.ts ../policy/risk-tiers-tests.json "$BASE" "$HEAD" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python3 ../scripts/risk_tier.py ../policy/risk-tiers-tests.json "$BASE" "$HEAD" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Case and test changes are separate
         if: '!cancelled()'
         working-directory: ai-test-flow-tests
@@ -64,7 +64,7 @@ jobs:
         # The empty argument is the outcomes file: this job runs no Chatwoot tests.
         run: |
           git -C ai-test-flow-tests worktree add --detach ../base/ai-test-flow-tests "$BASE"
-          node scripts/traceability.ts '' --base base
+          python3 scripts/traceability.py '' --base base
       - name: Install
         if: '!cancelled()'
         working-directory: ai-test-flow-tests
