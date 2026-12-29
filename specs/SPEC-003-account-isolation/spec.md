@@ -1,0 +1,44 @@
+# SPEC-003: Contacts and conversations stay inside their account
+
+**Risk:** privacy. Contacts and conversations hold names, email addresses and messages of another company's customers.
+
+## Requirement
+
+A user who belongs only to account A can neither read nor change contacts and conversations of account B, in the application or through the API.
+
+## Acceptance criteria
+
+- **AC-1:** When a user of account A opens the address of a contact or conversation of account B in the application, the page shows any visible error message and no data of account B.
+- **AC-2:** When a user of account A requests a contact or conversation of account B through the API, the answer is "not found" (status 404) and contains no data of it.
+- **AC-3:** When a user of account A tries through the API to edit, delete or merge a contact of account B, the answer is "not found" (status 404), and account B still has the contact with the same data.
+- **AC-4:** When a user of account A tries through the API to send a message in a conversation of account B, to change its status, to assign it or to delete it, the answer is "not found" (status 404), and the conversation has the same messages, status and assigned agent as before.
+- **AC-5:** When a user of account A searches for the exact name or email address of a contact of account B, in the application or through the API, neither this contact nor its conversations are among the results.
+- **AC-6:** All the same requests succeed for an administrator of account B.
+- **AC-7:** AC-1 to AC-4 hold both when the address names account B and when it names account A with the ID of a record from account B.
+
+AC-6 makes sure that a wrong address or a broken application cannot pass AC-1 to AC-5.
+
+## Limits
+
+- The built-in roles administrator and agent, each a member of one account only. AC-1 to AC-5 hold for both roles.
+- Contacts and conversations only. Inboxes, reports, settings, labels, attachments and live updates are not covered.
+- The API with a signed-in user's own access. Platform keys and the super administrator are not covered.
+- Chatwoot Community Edition, tested on v4.20.3.
+- Synthetic data only.
+
+## Sources
+
+| Source | Used for |
+|---|---|
+| [Chatwoot glossary, "Account"](https://www.chatwoot.com/hc/user-guide/articles/1677141565-chatwoot-glossary) | An account contains its own contacts and conversations, and one installation can host several accounts |
+| Decision of the owner, 2026-12-29 | The API answers "not found" (AC-2, AC-3, AC-4) |
+| Decision of the owner, 2026-12-29 | The application shows an error message (AC-1) |
+| Our own addition | Everything else in the criteria |
+| Decision of the owner, 2026-12-29 | The "not found" answer and the error page apply both when the address names account B and when it names account A with the ID of a record from account B (AC-1, AC-2, AC-3, AC-4, AC-7) |
+| Decision of the owner, 2026-12-29 | All the same requests succeed for an administrator of account B (AC-6) |
+| Decision of the owner, 2026-12-29 | Merging contacts of another account, and assigning or deleting its conversations, is also refused with "not found", while labels are not covered for now (AC-3, AC-4) |
+| Decision of the owner, 2026-12-29 | The page shows any visible error message and no data of account B (AC-1) |
+
+## Open questions
+
+None.
