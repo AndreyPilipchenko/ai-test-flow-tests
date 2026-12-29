@@ -12,7 +12,7 @@ const SCRIPTS = {
   'check-conventions': 'check-conventions.mjs', tracker: 'generate-tracker.mjs', metrics: 'harness-metrics.mjs',
   'fetch-suite': ['integration.mjs', 'fetch-suite'], 'fetch-story': ['integration.mjs', 'fetch-story'], 'load-source': 'load-local-source.mjs',
   generate: 'generate-tests.mjs', 'render-results': 'render-results.mjs', 'generate-allure': 'generate-allure.mjs',
-  execute: 'execute-test.mjs', context: 'project-context.mjs', requirements: 'requirements-analysis.mjs', 'test-case-design': 'test-case-design.mjs', 'bug-report': 'bug-report.mjs',
+  execute: 'execute-test.mjs', context: 'project-context.mjs', requirements: 'requirements-analysis.mjs', cases: 'cases.mjs', 'test-case-design': 'test-case-design.mjs', 'bug-report': 'bug-report.mjs',
 };
 const USAGE = `pom-harness ${VERSION}
 

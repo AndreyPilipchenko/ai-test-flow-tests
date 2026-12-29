@@ -56,13 +56,12 @@ utils; nothing reaches upward or skips a layer (a spec never calls `page.locator
 |---|---|
 | Requirements/story analysis, editable chat review and confirmed story comments with requested team mentions | [requirements-analysis](../requirements-analysis/SKILL.md) |
 | Plan a testing cycle's objectives, risk-based scope, strategy, feasibility and measurable criteria | [test-planning](../test-planning/SKILL.md) |
-| Design or revise source-grounded test cases, and review complete coverage in chat | [test-case-design](../test-case-design/SKILL.md) |
+| Write or extend the test cases of a spec in `specs/` | [test-case-design](../test-case-design/SKILL.md) |
 | Reproduce an existing bug, or verify a claimed fix | [retest-bug](../retest-bug/SKILL.md) |
 | Draft/review a bug from selected story context, a user description or verified execution evidence, including project-specific fields and approved attachments | [bug-report](../bug-report/SKILL.md) |
 | Identify affected areas and recommend regression scope for a selected story, bug fix or requirement/application/framework change | [impact-analysis](../impact-analysis/SKILL.md) |
 | Automating story-linked cases, native test groups or local scenarios into durable POM code | [automate-test](../automate-test/SKILL.md) |
 | Executing Azure, Jira plugin or local cases interactively, with local reports | [execute-test](../execute-test/SKILL.md) |
-| Designing or revising Jira plugin/local cases with source review and approval | [test-case-design](../test-case-design/SKILL.md) |
 | Diagnose only or diagnose and fix failed/flaky/changed/blocked tests, including combined analysis-and-repair requests and requested workflow resumption | [maintain-test](../maintain-test/SKILL.md) |
 | A page class (new page, header/footer/skeleton area, refactor) | [page-classes](../page-classes/SKILL.md) |
 | Finding, naming, or repairing an element locator | [element-locators](../element-locators/SKILL.md) |

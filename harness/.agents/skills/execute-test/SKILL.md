@@ -30,9 +30,9 @@ review of any proposed interpretation before use. Local files need no tracker.
 Use separate bug-report configuration, exact preview and explicit authorization
 for external filing. Local runs cannot publish suite results.
 
-Published [test-case-design](../test-case-design/SKILL.md) cases enter through these
+Cases from `specs/` or a tracker enter through these
 existing native or local routes. Preserve preparation, explicit inputs/variations, all ordered
-actions and expected results, and cleanup through parsing/refinement. Publication
+actions and expected results, and cleanup through parsing/refinement. Approval
 and design review are not execution evidence; missing business details need
 source-backed clarification before the affected case can execute.
 

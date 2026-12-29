@@ -51,7 +51,7 @@ Use [retest-bug](retest-bug/SKILL.md) for direct verification of an existing def
 | [bug-report](bug-report/SKILL.md) | Story-guided editable bug drafts, project-specific fields, and evidence review |
 | [requirements-analysis](requirements-analysis/SKILL.md) | Requirement/story analysis, editable chat tables, acceptance inventory and confirmed story comments with requested team mentions |
 | [test-planning](test-planning/SKILL.md) | Cycle objectives, risk-based scope, strategy, feasibility and measurable criteria in a versioned consumer plan; no execution or progress updates |
-| [test-case-design](test-case-design/SKILL.md) | Source-grounded case design, complete chat review, independent coverage assessment and approved Azure/Xray/Zephyr create/update/reuse delivery or local cases |
+| [test-case-design](test-case-design/SKILL.md) | Test cases for a spec in `specs/`: short rules, a check by code and an independent reviewer |
 | [automate-test](automate-test/SKILL.md) | Turning story-linked cases, native test groups or local scenarios into reviewed POM automation with two scoped green runs |
 | [execute-test](execute-test/SKILL.md) | Running local, Azure or Jira plugin manual cases through live UI/API/DB runtimes and producing verified reports without generating POM code |
 | [maintain-test](maintain-test/SKILL.md) | Diagnose only for findings/next actions, or diagnose and fix failed/flaky/changed/blocked tests with supported repairs and verification; preserve history and budgets |

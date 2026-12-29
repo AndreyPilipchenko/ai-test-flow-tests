@@ -2,7 +2,52 @@
 
 > **This copy only reads trackers.** The commands that edit cases, publish results, file or update bugs, post comments and open pull requests are removed. Parts of this page still describe them.
 
-Use the discoverable `test-case-design` skill to design cases from a selected story
+## Cases of this project
+
+The `test-case-design` skill writes cases for a spec in `specs/`. It uses only this section.
+
+```sh
+npx --no pom-harness cases check specs/SPEC-003-name/spec.md               # the cases next to a spec
+npx --no pom-harness cases check specs/SPEC-003-name/spec.md draft.json    # new cases, not written yet
+npx --no pom-harness cases write specs/SPEC-003-name/spec.md draft.json    # prints the finished test-cases.md
+```
+
+`check` looks at form, numbers and references, not at the quality of a case. `write` checks as well, then prints
+the existing text unchanged and the new cases after it. Neither changes a file. The exit code is 0 if all is well,
+1 for problems in the cases, and 2 if the command cannot work with the files. `scripts/cases.mjs` needs only Node,
+so it also runs without an installed harness.
+
+### Form of a draft
+
+```json
+{
+  "cases": [{
+    "id": "TC-008",
+    "title": "Nobody can read a contact of another account",
+    "criteria": ["AC-1"],
+    "testType": "Security",
+    "scenarioType": "Negative",
+    "prerequisites": "Agent A belongs only to Account A",
+    "testData": "Agent agent.a@staff.example.test",
+    "steps": [{"action": "As Agent A, open the contact", "expected": ["No data of Account B is visible"]}]
+  }],
+  "proofs": [{"criterion": "AC-1", "case": "TC-008", "step": 1, "notices": "The page shows the contact's name"}],
+  "questions": [{"criterion": "AC-2", "question": "How many seconds are allowed?"}]
+}
+```
+
+- `cases` holds only new cases, with the next free numbers over all specs.
+- `proofs` names, for each criterion of a case, the step that proves it and one fault that this step would notice.
+- `questions` holds the criteria that cannot be tested yet. Every criterion needs a case or a question.
+- Test type: Functional, Accessibility, Compatibility, UIUX, Security, Performance, Responsiveness or Localization. Scenario type: Positive or Negative.
+- Texts have no `|` and no line breaks. Other fields are ignored.
+
+## The original workflow
+
+Everything below describes the `test-case-design` commands of the release. No skill of this project uses them to
+write cases, but other parts of the harness still need their code.
+
+The release used the `test-case-design` skill to design cases from a selected story
 or supplied requirements, review them in chat and optionally publish an explicitly
 approved selection to Azure, Xray or Zephyr Scale, or keep local cases without a plugin.
 Local design requires no remote credentials. [Tracker providers](tracker-providers.md)

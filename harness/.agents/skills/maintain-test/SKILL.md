@@ -47,8 +47,6 @@ requests stay here, with one maintenance assessment/history and the existing gat
 For routing-only questions, return owners and next actions without creating an
 assessment or investigating co-located cases/history.
 
-For Jira case revisions, use the shared [test-case-design](../test-case-design/SKILL.md)
-review/publication workflow. Without a plugin, revise the source-bound local cases.
 This copy only reads trackers. For requests to update an original case, tell the user
 to change it through its own pull request in `specs/`. After that, refetch with `--revisions` into a fresh
 output folder; preserve old snapshots/failures and record accepted requirement

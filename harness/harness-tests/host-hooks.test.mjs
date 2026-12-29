@@ -41,7 +41,10 @@ for (const host of ['claude', 'codex']) test(`${host}: stderr-only test failures
 for (const host of ['claude', 'codex']) test(`${host}: session, deny, failure ledger and behavior edit use consumer state`, t => {
   const cwd = mkdtempSync(join(tmpdir(), 'harness-m11-hook-')); t.after(() => rmSync(cwd, {recursive: true, force: true}));
   const call = (event, tool, extra = {}) => spawnSync(process.execPath, ['scripts/hooks/host.mjs', host], {encoding: 'utf8', input: JSON.stringify({cwd, session_id: 'synthetic', hook_event_name: event, tool_name: tool, ...extra})});
-  assert.match(call('SessionStart').stdout, /skill-first/);
+  const start = call('SessionStart').stdout;
+  assert.match(start, /harness skill that fits/);
+  // Names nothing that this project does not have.
+  assert.doesNotMatch(start, /intent table|master|ends with a PR/);
   assertDenied(host, call('PreToolUse', 'Bash', {tool_input: {command: 'git push origin main'}}));
   const command = 'playwright test synthetic.spec.ts';
   const response = host === 'codex' ? {tool_response: {content: [{type: 'text', text: '1 failed'}, {type: 'image', text: 'not output'}]}} : {error: '1 failed'};
