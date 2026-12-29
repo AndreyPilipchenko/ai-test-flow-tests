@@ -92,9 +92,9 @@ function main() {
 
   if (mode === 'session-start') {
     console.log(
-      'playwright-pom harness reminders: (1) skill-first rule — route every framework task via the CLAUDE.md ' +
-      'intent table before touching files; (2) all changes happen on a purposefully-named feature branch, never ' +
-      'on master — the pipeline ends with a PR; (3) run the installed convention checker with the consumer root before committing.');
+      'playwright-pom harness reminders: (1) before changing tests or framework code, use the harness skill that fits; ' +
+      '(2) the rules in the CLAUDE.md of the project win over those of the harness; ' +
+      '(3) run `npx --no pom-harness check-conventions` before suggesting a commit.');
     return 0;
   }
 
