@@ -2,7 +2,7 @@
 // The files hold access tokens: Git ignores the folder, and tokens must never appear in titles, checks or attachments.
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { type APIResponse } from '@playwright/test';
+import { type APIResponse, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { applications } from '../config/applications';
 
 export type SessionUser = keyof typeof applications.app.users;
@@ -20,4 +20,16 @@ export function saveSession(user: SessionUser, signIn: APIResponse): void {
 
 export function readSession(user: SessionUser): Record<string, string> {
   return JSON.parse(fs.readFileSync(fileOf(user), 'utf8'));
+}
+
+/** Signs the user in without the login page: Chatwoot's web application keeps its session in this cookie. */
+export async function useSession(context: BrowserContext, user: SessionUser): Promise<void> {
+  await context.addCookies([{ name: 'cw_d_session_info', value: encodeURIComponent(JSON.stringify(readSession(user))), url: applications.app.url }]);
+}
+
+/** Every user needs an own context, because the application also remembers things such as recent searches. */
+export async function openPageAs(browser: Browser, user: SessionUser): Promise<Page> {
+  const context = await browser.newContext();
+  await useSession(context, user);
+  return await context.newPage();
 }

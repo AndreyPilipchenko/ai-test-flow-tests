@@ -1,11 +1,11 @@
 import { test } from '@playwright/test';
 import * as allure from 'allure-js-commons';
-import { applications } from '../src/config/applications';
 import { ConversationPage } from '../src/pages/ConversationPage';
 import { LoginPage } from '../src/pages/LoginPage';
 import { SearchPage } from '../src/pages/SearchPage';
 import { SideMenuPage } from '../src/pages/SideMenuPage';
 import { ApisCapturedMail } from '../src/apis/ApisCapturedMail';
+import { useSession } from '../src/utils/Sessions';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -62,9 +62,10 @@ test.describe('Conversation transcripts', () => {
   });
 
   // The reply and the captured emails are sent communication and stay: the case defines no cleanup, and each run uses its own values.
-  test.beforeEach('Sign in as Agent A', async () => {
+  test.beforeEach('Open the application as Agent A', async ({ context }) => {
+    await useSession(context, 'agentA');
+    // The login page sends a signed-in user on to the dashboard.
     await loginPage.navigate();
-    await loginPage.login(applications.app.login.username, applications.app.login.password);
   });
 
 });

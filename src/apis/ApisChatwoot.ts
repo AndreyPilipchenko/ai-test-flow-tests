@@ -82,6 +82,11 @@ export class ApisChatwoot {
     });
   }
 
+  async search(accountId: number, term: string): Promise<APIResponse> {
+    return await allure.step(`As ${this.user}, search for ${term} in account ${accountId}`, async () =>
+      await this.get(accountId, `search?q=${encodeURIComponent(term)}`));
+  }
+
   async renameContact(accountId: number, contactId: number, newName: string): Promise<APIResponse> {
     return await allure.step(`As ${this.user}, rename contact ${contactId} to ${newName} with the address of account ${accountId}`, async () =>
       await this.send('PATCH', accountId, `contacts/${contactId}`, { name: newName }));
@@ -220,6 +225,15 @@ export class ApisChatwoot {
   }
 
   ///// Validations
+
+  async verifySearchFinds(answer: APIResponse, records: ContactRecords, expectedStatus: number): Promise<void> {
+    await allure.step(`Verify the search finds contact ${records.contactId} and conversation ${records.conversationNumber}`, async () => {
+      expectToBe('the status of the search', answer.status(), expectedStatus);
+      const found = (await answer.json()).payload;
+      expectToContain('the found contacts', found.contacts.map((contact: { id: number }) => contact.id), records.contactId);
+      expectToContain('the found conversations', found.conversations.map((conversation: { id: number }) => conversation.id), records.conversationNumber);
+    });
+  }
 
   async verifyStatuses<Action extends string>(answers: Record<Action, APIResponse>, expectedStatuses: Record<Action, number>): Promise<void> {
     await allure.step(`Verify the statuses of the answers: ${JSON.stringify(expectedStatuses)}`, async () => {

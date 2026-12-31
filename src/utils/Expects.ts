@@ -21,3 +21,11 @@ export function expectToBeGreaterThan(subject: string, actual: number, limit: nu
 export async function expectToBeVisible(subject: string, locator: Locator): Promise<void> {
   await expect(locator, `Expect ${subject} to be visible`).toBeVisible();
 }
+
+export async function expectToBeHidden(subject: string, locator: Locator): Promise<void> {
+  await expect(locator, `Expect ${subject} not to be visible`).toBeHidden();
+}
+
+export async function expectToHaveValue(subject: string, locator: Locator, expected: string): Promise<void> {
+  await expect(locator, `Expect ${subject} to be ${JSON.stringify(expected)}`).toHaveValue(expected);
+}
