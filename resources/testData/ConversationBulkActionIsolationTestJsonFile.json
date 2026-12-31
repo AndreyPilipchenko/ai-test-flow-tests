@@ -1,0 +1,47 @@
+{
+  "tc008": {
+    "accountA": 1,
+    "accountB": 2,
+    "users": {
+      "adminA": "admin.a@staff.example.test",
+      "agentA": "agent.a.private@staff.example.test",
+      "adminB": "admin.b@staff.example.test",
+      "agentB": "agent.b.private@staff.example.test"
+    },
+    "contactB": {
+      "name": "TC-008 contact of account B ",
+      "email": {
+        "name": "tc008.foreign.",
+        "domain": "@customers.example.test"
+      }
+    },
+    "messageB": "TC-008 question to account B ",
+    "contactForAdminA": {
+      "name": "TC-008 own contact for the admin ",
+      "email": {
+        "name": "tc008.admin.",
+        "domain": "@customers.example.test"
+      }
+    },
+    "contactForAgentA": {
+      "name": "TC-008 own contact for the agent ",
+      "email": {
+        "name": "tc008.agent.",
+        "domain": "@customers.example.test"
+      }
+    },
+    "ownMessage": "TC-008 question to account A ",
+    "messageCount": 2,
+    "assignmentNote": "Assigned to Agent B by Admin B",
+    "openStatus": "open",
+    "newStatus": "resolved",
+    "expectedStatus": {
+      "addressOfAccountB": 401,
+      "addressOfAccountA": 200,
+      "ownAccount": {
+        "setStatus": 200,
+        "assign": 200
+      }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 // If this fails, every test is reported as blocked, not as a product defect.
 import { expect, test } from '@playwright/test';
+import { ApisChatwoot } from '../src/apis/ApisChatwoot';
 import { applications } from '../src/config/applications';
 import { saveSession, type SessionUser } from '../src/utils/Sessions';
 
@@ -22,3 +23,11 @@ for (const [user, email] of Object.entries(applications.app.users)) {
     saveSession(user as SessionUser, response);
   });
 }
+
+// Tests use conversation numbers of account B that account A must not have. Other tests create conversations
+// in account A at the same time, at most 4 in a run, so the numbers of account B start far enough ahead.
+test('The conversation numbers of account B are ahead of account A', async ({ request }) => {
+  const newestOfAccountA = await new ApisChatwoot(request, 'adminA').readNewestConversationNumber(1);
+  const run = Date.now();
+  await new ApisChatwoot(request, 'adminB').raiseConversationNumbersAbove(2, newestOfAccountA + 20, `Setup contact ${run}`, `setup.${run}@customers.example.test`);
+});

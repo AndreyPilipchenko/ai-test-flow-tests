@@ -1,0 +1,28 @@
+{
+  "tc009": {
+    "accountA": 1,
+    "accountB": 2,
+    "contactA": {
+      "name": "TC-009 contact of account A ",
+      "email": {
+        "name": "tc009.own.",
+        "domain": "@customers.example.test"
+      }
+    },
+    "contactB": {
+      "name": "TC-009 contact of account B ",
+      "email": {
+        "name": "tc009.foreign.",
+        "domain": "@customers.example.test"
+      }
+    },
+    "expectedStatus": {
+      "addressOfAccountB": 401,
+      "agentWithAddressOfAccountA": 401,
+      "adminWithAddressOfAccountA": 200,
+      "ownAccount": {
+        "delete": 200
+      }
+    }
+  }
+}

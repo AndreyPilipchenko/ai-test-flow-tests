@@ -51,6 +51,12 @@ export class ApisChatwoot {
     return await response.json();
   }
 
+  /** Each account counts its conversations itself. */
+  private async newestConversationNumber(accountId: number): Promise<number> {
+    const response = await this.get(accountId, 'conversations?status=all&assignee_type=all&sort_by=created_at_desc');
+    return (await response.json()).data.payload[0].id;
+  }
+
   ///// Actions
 
   async findAgentId(accountId: number, email: string): Promise<number> {
@@ -121,6 +127,58 @@ export class ApisChatwoot {
     }));
   }
 
+  /** For the setup. Without a message, so that no email is sent. */
+  async raiseConversationNumbersAbove(accountId: number, limit: number, name: string, email: string): Promise<void> {
+    await allure.step(`As ${this.user}, create conversations in account ${accountId} until their number is above ${limit}`, async () => {
+      if (await this.newestConversationNumber(accountId) > limit) return;
+      const inboxes = await (await this.get(accountId, 'inboxes')).json();
+      const contactId = await this.createContact(accountId, name, email);
+      let number: number;
+      do {
+        number = (await this.create(accountId, 'conversations', { inbox_id: inboxes.payload[0].id, contact_id: contactId, source_id: email })).id;
+      } while (number <= limit);
+    });
+  }
+
+  async readNewestConversationNumber(accountId: number): Promise<number> {
+    return await allure.step(`As ${this.user}, read the newest conversation number of account ${accountId}`, async () =>
+      await this.newestConversationNumber(accountId));
+  }
+
+  async bulkSetStatus(accountId: number, conversationNumber: number, status: string): Promise<APIResponse> {
+    return await allure.step(`As ${this.user}, set conversation ${conversationNumber} to ${status} by bulk action with the address of account ${accountId}`, async () =>
+      await this.send('POST', accountId, 'bulk_actions', { type: 'Conversation', ids: [conversationNumber], fields: { status } }));
+  }
+
+  async bulkAssign(accountId: number, conversationNumber: number, assigneeId: number): Promise<APIResponse> {
+    return await allure.step(`As ${this.user}, assign conversation ${conversationNumber} to user ${assigneeId} by bulk action with the address of account ${accountId}`, async () =>
+      await this.send('POST', accountId, 'bulk_actions', { type: 'Conversation', ids: [conversationNumber], fields: { assignee_id: assigneeId } }));
+  }
+
+  async bulkDeleteContact(accountId: number, contactId: number): Promise<APIResponse> {
+    return await allure.step(`As ${this.user}, delete contact ${contactId} by bulk action with the address of account ${accountId}`, async () =>
+      await this.send('POST', accountId, 'bulk_actions', { type: 'Contact', ids: [contactId], action_name: 'delete' }));
+  }
+
+  /** A public macro that sends a message, assigns the conversation and resolves it. */
+  async createMacro(accountId: number, name: string, message: string, assigneeId: number): Promise<number> {
+    return await allure.step(`As ${this.user}, create the macro ${name} in account ${accountId}`, async () =>
+      (await this.create(accountId, 'macros', {
+        name,
+        visibility: 'global',
+        actions: [
+          { action_name: 'send_message', action_params: [message] },
+          { action_name: 'assign_agent', action_params: [assigneeId] },
+          { action_name: 'resolve_conversation', action_params: [] },
+        ],
+      })).payload.id);
+  }
+
+  async runMacro(accountId: number, macroId: number, conversationNumber: number): Promise<APIResponse> {
+    return await allure.step(`As ${this.user}, run macro ${macroId} for conversation ${conversationNumber} with the address of account ${accountId}`, async () =>
+      await this.send('POST', accountId, `macros/${macroId}/execute`, { conversation_ids: [conversationNumber] }));
+  }
+
   /** Merges in both directions, because each one would change the foreign contact in another way. */
   async tryToChangeContact(accountId: number, foreignContactId: number, ownContactId: number, newName: string) {
     return await allure.step(`As ${this.user}, try to rename, merge and delete contact ${foreignContactId} with the address of account ${accountId}`, async () => ({
@@ -187,6 +245,34 @@ export class ApisChatwoot {
     });
   }
 
+  /** Bulk actions delete in the background. */
+  async verifyContactDeletedByBulkAction(accountId: number, contactId: number): Promise<void> {
+    await allure.step(`Verify contact ${contactId} disappears from account ${accountId}`, async () => {
+      await expect.poll(async () => (await this.get(accountId, `contacts/${contactId}`)).status(), {
+        message: `Expect contact ${contactId} of account ${accountId} to be gone`, timeout: 30_000,
+      }).toBe(404);
+    });
+  }
+
+  /** Bulk actions and macros work in the background. */
+  async verifyConversationBecomes(accountId: number, conversationNumber: number, status: string, assigneeId: number): Promise<void> {
+    await allure.step(`Verify conversation ${conversationNumber} of account ${accountId} becomes ${status} and assigned to user ${assigneeId}`, async () => {
+      await expect.poll(async () => {
+        const conversation = await (await this.get(accountId, `conversations/${conversationNumber}`)).json();
+        return { status: conversation.status, assigneeId: conversation.meta?.assignee?.id };
+      }, { message: `Expect conversation ${conversationNumber} to be changed`, timeout: 30_000 }).toEqual({ status, assigneeId });
+    });
+  }
+
+  async verifyMessageArrives(accountId: number, conversationNumber: number, message: string): Promise<void> {
+    await allure.step(`Verify conversation ${conversationNumber} of account ${accountId} gets the message "${message}"`, async () => {
+      await expect.poll(async () => {
+        const messages = await (await this.get(accountId, `conversations/${conversationNumber}/messages`)).json();
+        return messages.payload.map((item: { content: string }) => item.content);
+      }, { message: `Expect "${message}" in conversation ${conversationNumber}`, timeout: 30_000 }).toContain(message);
+    });
+  }
+
   /** Chatwoot deletes a conversation in the background. */
   async verifyConversationGone(accountId: number, conversationNumber: number): Promise<void> {
     await allure.step(`Verify account ${accountId} has no conversation ${conversationNumber}`, async () => {
@@ -204,11 +290,10 @@ export class ApisChatwoot {
     });
   }
 
-  /** Each account counts its conversations itself, so a number above the newest one does not exist there. */
+  /** A number above the newest one does not exist there. */
   async verifyConversationNumberUnused(accountId: number, conversationNumber: number): Promise<void> {
     await allure.step(`Verify account ${accountId} has no conversation ${conversationNumber}`, async () => {
-      const response = await this.get(accountId, 'conversations?status=all&assignee_type=all&sort_by=created_at_desc');
-      const newest = (await response.json()).data.payload[0].id;
+      const newest = await this.newestConversationNumber(accountId);
       expectToBeGreaterThan(`the conversation number, compared with the newest one of account ${accountId}`, conversationNumber, newest);
     });
   }
@@ -229,7 +314,7 @@ export class ApisChatwoot {
     });
   }
 
-  async verifyRecordsNotDisclosed(answers: RecordAnswers, expectedStatus: number, privateValues: string[]): Promise<void> {
+  async verifyRecordsNotDisclosed(answers: RecordAnswers | Record<string, APIResponse>, expectedStatus: number, privateValues: string[]): Promise<void> {
     await allure.step(`Verify the answers have status ${expectedStatus} and contain none of: ${privateValues.join(', ')}`, async () => {
       for (const [record, answer] of Object.entries(answers)) {
         expectToBe(`the status of the ${record}`, answer.status(), expectedStatus);

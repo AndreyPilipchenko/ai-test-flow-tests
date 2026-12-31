@@ -1,0 +1,54 @@
+{
+  "tc010": {
+    "accountA": 1,
+    "accountB": 2,
+    "users": {
+      "adminA": "admin.a@staff.example.test",
+      "agentA": "agent.a.private@staff.example.test",
+      "adminB": "admin.b@staff.example.test",
+      "agentB": "agent.b.private@staff.example.test"
+    },
+    "contactB": {
+      "name": "TC-010 contact of account B ",
+      "email": {
+        "name": "tc010.foreign.",
+        "domain": "@customers.example.test"
+      }
+    },
+    "messageB": "TC-010 question to account B ",
+    "contactForAdminA": {
+      "name": "TC-010 own contact for the admin ",
+      "email": {
+        "name": "tc010.admin.",
+        "domain": "@customers.example.test"
+      }
+    },
+    "contactForAgentA": {
+      "name": "TC-010 own contact for the agent ",
+      "email": {
+        "name": "tc010.agent.",
+        "domain": "@customers.example.test"
+      }
+    },
+    "ownMessage": "TC-010 question to account A ",
+    "messageCount": 2,
+    "assignmentNote": "Assigned to Agent B by Admin B",
+    "openStatus": "open",
+    "newStatus": "resolved",
+    "macroA": {
+      "name": "TC-010 macro of account A ",
+      "message": "TC-010 message of macro A "
+    },
+    "macroB": {
+      "name": "TC-010 macro of account B ",
+      "message": "TC-010 message of macro B "
+    },
+    "expectedStatus": {
+      "addressOfAccountB": 401,
+      "addressOfAccountA": 200,
+      "ownAccount": {
+        "run": 200
+      }
+    }
+  }
+}
