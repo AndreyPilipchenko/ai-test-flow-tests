@@ -14,6 +14,10 @@ export function expectNotToContain<T>(subject: string, actual: string | T[], une
   expect(actual, `Expect ${subject} not to contain ${JSON.stringify(unexpected)}`).not.toContain(unexpected);
 }
 
+export function expectToBeGreaterThan(subject: string, actual: number, limit: number): void {
+  expect(actual, `Expect ${subject} to be greater than ${limit}`).toBeGreaterThan(limit);
+}
+
 export async function expectToBeVisible(subject: string, locator: Locator): Promise<void> {
   await expect(locator, `Expect ${subject} to be visible`).toBeVisible();
 }
