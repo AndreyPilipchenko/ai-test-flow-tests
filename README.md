@@ -2,7 +2,7 @@
 
 Playwright tests for [Chatwoot](https://github.com/chatwoot/chatwoot) Community Edition, the test part of [ai-test-flow](https://github.com/AndreyPilipchenko/ai-test-flow).
 
-> **Status: early work.** Two tests exist, both for emailed conversation transcripts: TC-001 for the agent's private address, and TC-002 for the sender name of a professional inbox.
+> **Status: early work.** Five tests exist. TC-001 and TC-002 check emailed conversation transcripts: the agent's private address, and the sender name of a professional inbox. TC-004 to TC-006 check that the API neither gives out nor changes another account's contacts and conversations.
 
 ## Two repositories
 
@@ -34,7 +34,7 @@ node --env-file=.env node_modules/@playwright/test/cli.js test
 npm run typecheck
 ```
 
-The health check runs first. If it fails, the other tests do not run.
+The health check runs first and signs in the users that tests share. If it fails, the other tests do not run. Chatwoot allows 5 sign-ins in 5 minutes, and one run uses all 5, so wait 5 minutes before the next run.
 
 These runs are for writing tests. They store no report, trace, picture or video, because those could hold passwords.
 

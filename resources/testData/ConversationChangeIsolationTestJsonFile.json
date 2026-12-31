@@ -1,0 +1,53 @@
+{
+  "tc006": {
+    "accountA": 1,
+    "accountB": 2,
+    "users": {
+      "adminA": "admin.a@staff.example.test",
+      "agentA": "agent.a.private@staff.example.test",
+      "adminB": "admin.b@staff.example.test",
+      "agentB": "agent.b.private@staff.example.test"
+    },
+    "contact": {
+      "name": "TC-006 contact ",
+      "email": {
+        "name": "tc006.contact.",
+        "domain": "@customers.example.test"
+      }
+    },
+    "message": "TC-006 question ",
+    "messageCount": 2,
+    "assignmentNote": "Assigned to Agent B by Admin B",
+    "openStatus": "open",
+    "newStatus": "resolved",
+    "newMessages": {
+      "adminAWithAddressB": "TC-006 admin with address B ",
+      "adminAWithAddressA": "TC-006 admin with address A ",
+      "agentAWithAddressB": "TC-006 agent with address B ",
+      "agentAWithAddressA": "TC-006 agent with address A ",
+      "adminB": "TC-006 reply of its own admin "
+    },
+    "expectedStatuses": {
+      "addressOfAccountB": {
+        "sendMessage": 401,
+        "setStatus": 401,
+        "assignToOwnUser": 401,
+        "assignToForeignUser": 401,
+        "delete": 401
+      },
+      "addressOfAccountA": {
+        "sendMessage": 404,
+        "setStatus": 404,
+        "assignToOwnUser": 404,
+        "assignToForeignUser": 404,
+        "delete": 404
+      },
+      "ownAccount": {
+        "sendMessage": 200,
+        "assign": 200,
+        "setStatus": 200,
+        "delete": 200
+      }
+    }
+  }
+}

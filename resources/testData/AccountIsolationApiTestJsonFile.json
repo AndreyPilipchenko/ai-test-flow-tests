@@ -1,0 +1,19 @@
+{
+  "tc004": {
+    "accountA": 1,
+    "accountB": 2,
+    "contact": {
+      "name": "TC-004 contact ",
+      "email": {
+        "name": "tc004.contact.",
+        "domain": "@customers.example.test"
+      }
+    },
+    "message": "TC-004 question ",
+    "expectedStatus": {
+      "ownAccount": 200,
+      "addressOfAccountB": 401,
+      "addressOfAccountA": 404
+    }
+  }
+}

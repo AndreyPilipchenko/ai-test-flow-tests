@@ -6,6 +6,12 @@ export const applications = {
       username: process.env['APP_LOGIN_USERNAME'] ?? '',
       password: process.env['APP_LOGIN_PASSWORD'] ?? '',
     },
+    /** Users of the synthetic seed data. They all have the password above. */
+    users: {
+      adminA: 'admin.a@staff.example.test',
+      agentA: 'agent.a.private@staff.example.test',
+      adminB: 'admin.b@staff.example.test',
+    },
   },
   /** Captured outgoing email; no sign-in. */
   mailpit: {
