@@ -1,0 +1,15 @@
+{
+  "tc007": {
+    "accountA": 1,
+    "accountB": 2,
+    "contact": {
+      "name": "TC-007 contact ",
+      "email": {
+        "name": "tc007.contact.",
+        "domain": "@customers.example.test"
+      }
+    },
+    "message": "TC-007 question ",
+    "expectedStatus": 200
+  }
+}

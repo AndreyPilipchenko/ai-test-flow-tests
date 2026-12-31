@@ -1,11 +1,14 @@
 import { type Page, type Locator, type Response } from '@playwright/test';
 import { step } from 'allure-js-commons';
-import { expectToBe, expectToBeVisible, expectToContain } from '../utils/Expects';
+import { applications } from '../config/applications';
+import { expectToBe, expectToBeHidden, expectToBeVisible, expectToContain } from '../utils/Expects';
 
 export class ConversationPage {
   readonly page: Page;
+  readonly url: string = `${applications.app.url}/app/accounts`;
 
   // Locators
+  private readonly conversations_header: Locator;
   private readonly messages_list: Locator;
   private readonly reply_input: Locator;
   private readonly sendReply_button: Locator;
@@ -18,6 +21,7 @@ export class ConversationPage {
 
   constructor(page: Page) {
     this.page = page;
+    this.conversations_header = page.getByRole('heading', { name: 'Conversations', exact: true });
     this.messages_list = page.locator('.message-bubble-container');
     this.reply_input = page.locator('.ProseMirror');
     this.sendReply_button = page.getByRole('button', { name: 'Send (CTRL + ↵)', exact: true });
@@ -34,6 +38,13 @@ export class ConversationPage {
   }
 
   ///// Actions
+
+  /** Waits until the page stops loading, so that a later check for missing data does not come too early. */
+  async navigate(accountId: number, conversationNumber: number): Promise<void> {
+    await step(`Open conversation ${conversationNumber} with the address of account ${accountId}`, async () => {
+      await this.page.goto(`${this.url}/${accountId}/conversations/${conversationNumber}`, { waitUntil: 'networkidle' });
+    });
+  }
 
   /** Returns Chatwoot's answer to the send, which tells whether it accepted the reply. */
   async sendReply(replyText: string): Promise<Response> {
@@ -56,6 +67,20 @@ export class ConversationPage {
   }
 
   ///// Validations
+
+  async verifyMessageShown(messageText: string): Promise<void> {
+    await step(`Verify the conversation shows the message: ${messageText}`, async () => {
+      await expectToBeVisible('the message', this.message_section(messageText));
+    });
+  }
+
+  async verifyNoConversationOpen(): Promise<void> {
+    await step('Verify no conversation is open', async () => {
+      await expectToBeVisible('the list of conversations', this.conversations_header);
+      await expectToBeHidden('the reply field', this.reply_input);
+      await expectToBeHidden('any message', this.messages_list.first());
+    });
+  }
 
   /**
    * Accepted = Chatwoot stored the text as a sent public reply and the conversation shows it.
