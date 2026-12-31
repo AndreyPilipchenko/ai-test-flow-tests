@@ -12,7 +12,7 @@ on:
       version:
         description: Chatwoot version to test
         type: choice
-        options: [v4.20.3, v4.20.0]
+        options: [v4.21.0, v4.20.3, v4.20.0]
         default: v4.20.3
 
 permissions:
