@@ -1,0 +1,59 @@
+{
+  "tc005": {
+    "accountA": 1,
+    "accountB": 2,
+    "firstContactB": {
+      "name": "TC-005 first contact ",
+      "email": {
+        "name": "tc005.first.",
+        "domain": "@customers.example.test"
+      }
+    },
+    "secondContactB": {
+      "name": "TC-005 second contact ",
+      "email": {
+        "name": "tc005.second.",
+        "domain": "@customers.example.test"
+      }
+    },
+    "contactA": {
+      "name": "TC-005 own contact ",
+      "email": {
+        "name": "tc005.own.",
+        "domain": "@customers.example.test"
+      }
+    },
+    "newNames": {
+      "adminAWithAddressB": "TC-005 admin with address B ",
+      "adminAWithAddressA": "TC-005 admin with address A ",
+      "agentAWithAddressB": "TC-005 agent with address B ",
+      "agentAWithAddressA": "TC-005 agent with address A ",
+      "adminB": "TC-005 renamed by its own admin "
+    },
+    "expectedStatuses": {
+      "addressOfAccountB": {
+        "rename": 401,
+        "mergeIntoOwn": 401,
+        "mergeOwnIntoIt": 401,
+        "delete": 401
+      },
+      "adminWithAddressOfAccountA": {
+        "rename": 404,
+        "mergeIntoOwn": 404,
+        "mergeOwnIntoIt": 404,
+        "delete": 404
+      },
+      "agentWithAddressOfAccountA": {
+        "rename": 404,
+        "mergeIntoOwn": 404,
+        "mergeOwnIntoIt": 404,
+        "delete": 401
+      },
+      "ownAccount": {
+        "rename": 200,
+        "merge": 200,
+        "delete": 200
+      }
+    }
+  }
+}

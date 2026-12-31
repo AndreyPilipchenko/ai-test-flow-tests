@@ -2,7 +2,7 @@
 
 Playwright tests for [Chatwoot](https://github.com/chatwoot/chatwoot) Community Edition, the test part of [ai-test-flow](https://github.com/AndreyPilipchenko/ai-test-flow).
 
-> **Status: early work.** Three tests exist. TC-001 and TC-002 check emailed conversation transcripts: the agent's private address, and the sender name of a professional inbox. TC-004 checks that the API gives out nothing of another account's contact or conversation.
+> **Status: early work.** Five tests exist. TC-001 and TC-002 check emailed conversation transcripts: the agent's private address, and the sender name of a professional inbox. TC-004 to TC-006 check that the API neither gives out nor changes another account's contacts and conversations.
 
 ## Two repositories
 
